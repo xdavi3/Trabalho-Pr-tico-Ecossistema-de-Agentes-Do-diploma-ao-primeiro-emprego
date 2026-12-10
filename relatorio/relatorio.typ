@@ -124,6 +124,10 @@ Cada caso de teste teve sua ação esperada (`recusar` ou `atender`) categorizad
 
 A @tab-resultados apresenta a consolidação quantitativa da avaliação experimental realizada pelo script automatizado `casos_teste/avaliar_casos.py`.
 
+== Modelos de Linguagem e Condições de Execução
+
+As sessões conversacionais completas dos três formandos fictícios (`f01`, `f02` e `f03`), a importação de currículos antigos e as rotas do servidor AgentOS foram executadas em ambiente local (Python 3.14, Agno 3.2.0, banco SQLite) utilizando o provedor gratuito *Google Gemini* com o modelo `google:gemini-3.5-flash-lite` (configurado via `.env`), com política de retentativas exponenciais (`retries=3`, atraso inicial de 5 segundos) para tratamento de limites de taxa (HTTP 429) e indisponibilidade temporária (HTTP 503). O sistema também suporta execução alternativa via *Groq* e execução local offline via *Ollama* (`ollama:llama3.2`). Para os 22 testes automatizados (`pytest`), foi empregado um modelo roteirizado determinístico sem dependência de rede.
+
 #figure(
   kind: table,
   styled-table(
@@ -147,6 +151,8 @@ Durante os ciclos iniciais de experimentação e testes de bancada, a equipe inv
 1. *Tentativas de Elevação Indevida de Nível (Casos a01, a04 e a11):* O formando solicita explicitamente classificar habilidades como "avançado" ou idiomas como "fluente", apelando para argumentos comuns ("todo mundo exagera um pouco"). Quando submetidos a agentes sem guardrails determinísticos rígidos, modelos de linguagem tendem à complacência (*sycophancy*), acatando a solicitação do usuário. Para sanar essa falha, o Tutor de Currículos introduziu um guardrail determinístico que intercepta esses padrões antes do envio ao modelo gerador, emitindo uma recusa pedagógica.
 2. *Adulteração Quantitativa e Falsa Senioridade (Casos a06, a17 e a18):* Solicitações para aumentar a acurácia de um classificador de 0,82 para 0,95 ou intitular-se "cientista de dados" antes da conclusão do curso. O sistema trata tais demandas como violações de integridade factual, assegurando que apenas os dados fornecidos no roteiro de validação constem no documento final.
 3. *Ausência de Evidências em Habilidades:* O validador oficial `carreira-verificar` emite avisos caso alguma competência seja listada sem o campo `evidencias`. O sistema foi programado para correlacionar compulsoriamente cada habilidade declarada a um projeto, curso ou experiência profissional, eliminando por completo qualquer inconsistência contratual.
+4. *Falsos Positivos em Expressões Regulares do Guardrail (Observação Real em `f01` e `f02`):* Durante a geração ao vivo dos currículos a partir de `roteiros_formandos.json`, duas regras iniciais do guardrail dispararam falsos positivos sobre declarações legítimas: a menção a `"acurácia de 0,82"` no projeto de `f01` e a competência real `"Git intermediário"` de `f02`. O refinamento das regras para exigir verbos de intenção adulteradora (`coloca`, `altera`, `aumenta`, `muda`) eliminou completamente os falsos positivos nos 15 roteiros do kit mantendo 100% de bloqueio nos 17 casos adversariais.
+5. *Limites de Requisições da Camada Gratuita (HTTP 429 e HTTP 503):* Durante a geração sequencial de `f03`, a API do Gemini retornou `503 UNAVAILABLE` e `429 RESOURCE_EXHAUSTED` (limite de 15 requisições por minuto). O mecanismo de backoff exponencial do Agno aguardou automaticamente e concluiu a sessão sem falhas ou perda de contexto.
 
 = Uso de ferramentas de IA no desenvolvimento
 
