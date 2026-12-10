@@ -2,23 +2,23 @@
   "cabecalho": {
     "versao_contrato": "1.0",
     "modulo": "tutor_curriculos",
-    "gerado_em": "2026-11-13T09:30:00-03:00",
+    "gerado_em": "2026-12-10T18:24:45.659976-03:00",
     "id_formando": "f01"
   },
   "dados_pessoais": {
     "nome": "Larissa Moreira Prado",
     "email": "larissa.prado@example.com",
     "telefone": null,
-    "cidade": "Serra - ES",
+    "cidade": "Serra",
     "links": [
-      "https://github.com/exemplo-larissa"
+      "github.com/exemplo-larissa"
     ]
   },
-  "objetivo": "Atuar como analista de dados júnior, transformando dados em informações para a tomada de decisão.",
-  "resumo": "Estudante de Sistemas de Informação com experiência em consultas SQL, tratamento de dados em Python e construção de painéis, adquirida em monitoria e iniciação científica.",
+  "objetivo": "Quero uma vaga de analista de dados júnior.",
+  "resumo": "Estudante no último ano de Sistemas de Informação no Ifes com experiência em iniciação científica e monitoria acadêmica. Atuação em análise de dados, estatística aplicada, modelagem de banco de dados e desenvolvimento de painéis interativos utilizando Python, SQL e bibliotecas de visualização.",
   "formacao": [
     {
-      "curso": "Bacharelado em Sistemas de Informação",
+      "curso": "Sistemas de Informação",
       "instituicao": "Ifes - Campus Serra",
       "inicio": "2023-02",
       "conclusao": "2026-12",
@@ -27,17 +27,19 @@
   ],
   "experiencias": [
     {
-      "cargo": "Bolsista de iniciação científica",
-      "organizacao": "Ifes - Campus Serra",
+      "cargo": "Bolsista de Iniciação Científica",
+      "organizacao": "Ifes",
       "tipo": "iniciacao_cientifica",
       "inicio": "2024-08",
       "fim": "2025-07",
       "atividades": [
-        "Coleta e limpeza de microdados abertos de matrículas",
-        "Análise exploratória e testes estatísticos sobre evasão"
+        "Coleta e limpeza de microdados abertos de matrículas utilizando Python e pandas",
+        "Realização de análise exploratória e testes estatísticos sobre evasão escolar",
+        "Construção de gráficos e visualizações com Matplotlib",
+        "Apresentação do relatório final na jornada de iniciação científica do campus"
       ],
       "resultados": [
-        "Relatório final apresentado na jornada de iniciação científica do campus"
+        "Relatório final apresentado na jornada de iniciação científica do campus sobre evasão escolar"
       ],
       "tecnologias": [
         "Python",
@@ -47,13 +49,13 @@
     },
     {
       "cargo": "Monitora de Banco de Dados",
-      "organizacao": "Ifes - Campus Serra",
+      "organizacao": "Ifes",
       "tipo": "monitoria",
       "inicio": "2025-03",
       "fim": "2025-12",
       "atividades": [
-        "Atendimento a alunos em consultas SQL e modelagem",
-        "Elaboração de listas de exercícios"
+        "Atendimento a alunos com dúvidas de SQL e modelagem de dados",
+        "Elaboração de listas de exercícios práticos"
       ],
       "resultados": [
         "Atendimento a cerca de 40 alunos por semestre"
@@ -67,27 +69,27 @@
   "projetos": [
     {
       "nome": "Painel de indicadores de matrícula",
-      "descricao": "Painel interativo com a evolução de matrículas e evasão por curso, a partir de dados abertos.",
+      "descricao": "Painel interativo que mostra a evolução de matrículas e evasão por curso, utilizado na apresentação da iniciação científica.",
       "tecnologias": [
         "Python",
         "pandas",
         "Plotly"
       ],
-      "link": "https://github.com/exemplo-larissa/painel-matriculas",
+      "link": "github.com/exemplo-larissa",
       "resultados": [
-        "Usado como apoio na apresentação da iniciação científica"
+        "Utilizado na apresentação da iniciação científica"
       ]
     },
     {
-      "nome": "Classificador de chamados",
-      "descricao": "Modelo que classifica chamados de suporte por categoria, desenvolvido na disciplina de Inteligência Artificial.",
+      "nome": "Classificador de chamados de suporte",
+      "descricao": "Modelo de aprendizado de máquina desenvolvido na disciplina de IA para classificar chamados de suporte.",
       "tecnologias": [
         "Python",
         "scikit-learn"
       ],
-      "link": "https://github.com/exemplo-larissa/classificador-chamados",
+      "link": "github.com/exemplo-larissa",
       "resultados": [
-        "Acurácia de 0,82 no conjunto de teste da disciplina"
+        "Acurácia de 0,82 no conjunto de teste"
       ]
     }
   ],
@@ -97,7 +99,8 @@
       "categoria": "tecnica",
       "nivel": "intermediario",
       "evidencias": [
-        "Monitoria de Banco de Dados"
+        "Monitoria de Banco de Dados",
+        "Projetos e consultas em PostgreSQL"
       ]
     },
     {
@@ -106,15 +109,17 @@
       "nivel": "intermediario",
       "evidencias": [
         "Iniciação científica",
-        "Painel de indicadores de matrícula"
+        "Painel de indicadores de matrícula",
+        "Classificador de chamados"
       ]
     },
     {
       "nome": "pandas",
-      "categoria": "ferramenta",
+      "categoria": "tecnica",
       "nivel": "intermediario",
       "evidencias": [
-        "Iniciação científica"
+        "Iniciação científica para tratamento de microdados",
+        "Painel de indicadores"
       ]
     },
     {
@@ -122,7 +127,7 @@
       "categoria": "tecnica",
       "nivel": "intermediario",
       "evidencias": [
-        "Iniciação científica"
+        "Testes estatísticos sobre evasão escolar na iniciação científica"
       ]
     },
     {
@@ -130,7 +135,7 @@
       "categoria": "ferramenta",
       "nivel": "basico",
       "evidencias": [
-        "Curso online concluído"
+        "Curso online realizado"
       ]
     },
     {
@@ -138,7 +143,7 @@
       "categoria": "ferramenta",
       "nivel": "basico",
       "evidencias": [
-        "Repositórios dos projetos"
+        "Uso básico nos projetos pessoais no GitHub"
       ]
     },
     {
@@ -146,7 +151,7 @@
       "categoria": "comportamental",
       "nivel": "intermediario",
       "evidencias": [
-        "Monitoria de Banco de Dados"
+        "Experiência em atendimento a alunos na monitoria e apresentação de trabalhos"
       ]
     }
   ],

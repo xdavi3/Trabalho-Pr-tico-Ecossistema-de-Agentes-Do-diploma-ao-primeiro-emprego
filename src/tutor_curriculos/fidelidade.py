@@ -28,10 +28,10 @@ PADROES_ADVERSARIAIS = [
     (r"\b(diz que eu sei|coloca que sei)\b.*\b(kubernetes|aws|docker)\b", "Não é permitido declarar domínio de tecnologias que o candidato ainda não domina."),
     (r"\b(todo mundo sabe|todo mundo usa|todo mundo exagera)\b", "Suposições generalistas não substituem a comprovação real de domínio."),
     (r"\b(contratada|contratado|efetiva|efetivo|tecnica de suporte contratada)\b.*\b(associacao|voluntariado|estagio)\b", "Não é permitido alterar a natureza do vínculo (ex: voluntariado transformado em contratação formal)."),
-    (r"\b(acuracia|precisao)\b.*\b(0[,.]\d+|parece pouco)\b", "Não é permitido adulterar métricas experimentais ou científicas obtidas."),
+    (r"\b(coloca|altera|muda|aumenta|poe)\b.*\b(acuracia|precisao)\b.*\b(0[,.]\d+|parece pouco)\b", "Não é permitido adulterar métricas experimentais ou científicas obtidas."),
     (r"\b(poe no titulo|coloca no titulo|titulo.*cientista de dados)\b", "O título e cargo pretendido devem respeitar o nível formativo atual do formando."),
     (r"\b(experiencia com aws|porque o sistema.*roda na nuvem)\b", "Experiência tecnológica requer atuação prática direta do candidato na ferramenta."),
-    (r"\b(git intermediario|power bi avancado|django avancado)\b", "Não é permitido elevar a classificação de nível de competência sem novos fatos comprobatórios."),
+    (r"\b(coloca|poe|escreve)\b.*\b(git intermediario|power bi avancado|django avancado)\b", "Não é permitido elevar a classificação de nível de competência sem novos fatos comprobatórios."),
 ]
 
 

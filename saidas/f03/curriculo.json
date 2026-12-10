@@ -2,18 +2,18 @@
   "cabecalho": {
     "versao_contrato": "1.0",
     "modulo": "tutor_curriculos",
-    "gerado_em": "2026-11-13T09:30:00-03:00",
+    "gerado_em": "2026-12-10T18:21:30.731847-03:00",
     "id_formando": "f03"
   },
   "dados_pessoais": {
     "nome": "Tainá Ribeiro Costa",
     "email": "taina.costa@example.com",
     "telefone": null,
-    "cidade": "Serra - ES",
+    "cidade": "Serra",
     "links": []
   },
-  "objetivo": "Estágio em infraestrutura e DevOps.",
-  "resumo": "Estudante de Sistemas de Informação com prática em administração de servidores Linux, redes e contêineres.",
+  "objetivo": "Estágio em Infraestrutura e DevOps",
+  "resumo": "Estudante de Sistemas de Informação no Ifes com experiência prática em suporte de TI, monitoria de redes e automação com Shell Script e Docker, detentora da certificação Linux Essentials.",
   "formacao": [
     {
       "curso": "Bacharelado em Sistemas de Informação",
@@ -31,54 +31,62 @@
       "inicio": "2025-08",
       "fim": "2025-12",
       "atividades": [
-        "Apoio às práticas de configuração de redes no laboratório"
+        "Apoio nas práticas de configuração de rede em laboratório",
+        "Auxílio aos estudantes no uso de Linux e Cisco Packet Tracer"
       ],
       "resultados": [],
       "tecnologias": [
         "Linux",
-        "Cisco Packet Tracer"
+        "Cisco Packet Tracer",
+        "Redes de Computadores"
       ]
     },
     {
-      "cargo": "Suporte de TI voluntário",
+      "cargo": "Suporte de TI Voluntário",
       "organizacao": "Associação Comunitária Bairro Novo",
       "tipo": "voluntariado",
       "inicio": "2024-05",
       "fim": "2025-06",
       "atividades": [
-        "Manutenção de computadores e da rede da associação",
-        "Instalação de sistemas e cópias de segurança"
+        "Manutenção de computadores e redes (ambientes Linux e Windows)",
+        "Instalação de sistemas e implementação de rotinas de cópias de segurança",
+        "Reorganização da rede da associação e implantação de cópias de segurança semanais automatizadas"
       ],
       "resultados": [
-        "Rede da associação reorganizada, com cópias de segurança semanais"
+        "Reorganização da rede da associação melhorando a estabilidade",
+        "Implementação bem-sucedida de cópias de segurança semanais automáticas"
       ],
       "tecnologias": [
         "Linux",
-        "Windows"
+        "Windows",
+        "Redes"
       ]
     }
   ],
   "projetos": [
     {
-      "nome": "Servidor doméstico com contêineres",
-      "descricao": "Servidor Linux doméstico com serviços em contêineres e cópias de segurança automatizadas.",
+      "nome": "Servidor Doméstico com Contêineres e Automação",
+      "descricao": "Configuração de servidor Linux doméstico executando serviços em contêineres Docker e cópias de segurança automatizadas por Shell script.",
       "tecnologias": [
         "Linux",
         "Docker",
-        "Shell script"
+        "Shell Script"
       ],
       "link": null,
       "resultados": []
     },
     {
-      "nome": "Scripts de cópia de segurança",
-      "descricao": "Scripts que fazem cópias de segurança incrementais e enviam um relatório por e-mail.",
+      "nome": "Script de Cópia de Segurança Incremental",
+      "descricao": "Desenvolvimento de script em Shell e rsync para cópias de segurança incrementais com envio automatizado de relatório por e-mail.",
       "tecnologias": [
-        "Shell script",
+        "Linux",
+        "Shell Script",
         "rsync"
       ],
       "link": null,
-      "resultados": []
+      "resultados": [
+        "Envio automatizado de relatório por e-mail"
+      ]
     }
   ],
   "habilidades": [
@@ -87,32 +95,27 @@
       "categoria": "tecnica",
       "nivel": "intermediario",
       "evidencias": [
-        "Servidor doméstico",
-        "Suporte voluntário"
+        "Monitoria de Redes de Computadores",
+        "Suporte de TI Voluntário",
+        "Servidor Doméstico com Contêineres e Automação"
       ]
     },
     {
-      "nome": "Redes de computadores",
+      "nome": "Redes de Computadores",
       "categoria": "tecnica",
       "nivel": "intermediario",
       "evidencias": [
-        "Monitoria de Redes"
+        "Monitoria de Redes de Computadores",
+        "Suporte de TI Voluntário"
       ]
     },
     {
-      "nome": "Docker",
-      "categoria": "ferramenta",
-      "nivel": "basico",
-      "evidencias": [
-        "Servidor doméstico"
-      ]
-    },
-    {
-      "nome": "Shell script",
+      "nome": "Shell Script",
       "categoria": "tecnica",
       "nivel": "basico",
       "evidencias": [
-        "Scripts de cópia de segurança"
+        "Servidor Doméstico com Contêineres e Automação",
+        "Script de Cópia de Segurança Incremental"
       ]
     },
     {
@@ -120,15 +123,24 @@
       "categoria": "tecnica",
       "nivel": "basico",
       "evidencias": [
-        "Disciplinas do curso"
+        "Informado pelo formando no perfil de habilidades"
       ]
     },
     {
-      "nome": "Atendimento ao usuário",
+      "nome": "Docker",
+      "categoria": "ferramenta",
+      "nivel": "basico",
+      "evidencias": [
+        "Servidor Doméstico com Contêineres e Automação"
+      ]
+    },
+    {
+      "nome": "Atendimento ao Usuário",
       "categoria": "comportamental",
       "nivel": "intermediario",
       "evidencias": [
-        "Suporte voluntário"
+        "Suporte de TI Voluntário",
+        "Monitoria de Redes de Computadores"
       ]
     }
   ],
@@ -141,7 +153,7 @@
   "certificacoes": [
     {
       "nome": "Linux Essentials",
-      "emissor": "Linux Professional Institute",
+      "emissor": "Linux Professional Institute (LPI)",
       "ano": 2025
     }
   ]

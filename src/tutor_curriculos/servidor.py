@@ -86,6 +86,10 @@ def criar_agent_os(servico: Servico, telemetria: bool = False) -> AgentOS:
         except SessaoInexistente:
             raise HTTPException(status_code=404, detail="Sessão não encontrada.")
 
+    @base.get("/contrato/versoes/{id_formando}", tags=["Recursos Adicionais"])
+    def listar_versoes(id_formando: str) -> list[dict]:
+        return servico.listar_versoes(id_formando)
+
     return AgentOS(
         id="tutor-curriculos",
         name="Módulo 2: Tutor de currículos",

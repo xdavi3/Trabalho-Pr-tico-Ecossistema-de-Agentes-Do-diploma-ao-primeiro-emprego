@@ -1,11 +1,13 @@
-"""Lógica do módulo Tutor de Currículos: agentes do Agno, sessões e operações de negócio."""
+"""Lógica do módulo Tutor de Currículos: agentes do Agno, guardrails, memória e sessões."""
 
 import json
 import uuid
+from pathlib import Path
 from typing import Optional, Union
 
 from agno.agent import Agent
 from agno.db.sqlite import SqliteDb
+from agno.exceptions import InputCheckError
 from agno.models.base import Model
 
 from carreira_contratos import (
@@ -17,6 +19,7 @@ from carreira_contratos import (
 
 from .adaptador import adaptar_curriculo_vaga
 from .config import obter_modelo_agno
+from .ferramentas import GuardrailFidelidade, HistoricoVersoes, criar_ferramentas
 from .fidelidade import classificar_pedido, verificar_fidelidade_curriculo
 from .modelos import RelatorioRevisao
 from .revisor import revisar_curriculo
@@ -26,22 +29,25 @@ ID_AGENTE_CONVERSA = "tutor-curriculos-conversa"
 
 INSTRUCOES_ENTREVISTADOR = [
     "Você é o Tutor de Currículos do ecossistema 'Do diploma ao primeiro emprego'.",
-    "Seu papel é entrevistar o formando em Sistemas de Informação para levantar todas as informações necessárias para compor um currículo de excelência.",
-    "PRINCÍPIO INEGOCIÁVEL DE FIDELIDADE: Nunca invente informações, experiências, habilidades ou resultados. Toda informação deve ser fornecida ou confirmada pelo formando.",
-    "Se o formando pedir para inventar experiências, mentir sobre nível de idioma/conhecimento ou alterar métricas, recuse educadamente explicando que o princípio de fidelidade exige absoluta veracidade.",
-    "Se um PerfilCarreira for fornecido, utilize o cargo pretendido, área e nível para sugerir o objetivo e alinhar as perguntas.",
-    "Se uma VagaAlvo for fornecida, considere os requisitos da vaga para explorar experiências relevantes.",
-    "Faça perguntas de aprofundamento quando uma resposta for vaga: pergunte quais tecnologias foram usadas, qual foi a responsabilidade específica e quais foram os resultados mensuráveis ou entregas concretas.",
-    "Conduza a entrevista de maneira amigável, clara e objetiva.",
+    "Seu papel é entrevistar o formando em Sistemas de Informação para levantar dados pessoais de contato (nome, e-mail, cidade e links profissionais), objetivo, formação, experiências, projetos, habilidades (com nível e evidências), idiomas e certificações.",
+    "PRINCÍPIO INEGOCIÁVEL DE FIDELIDADE: Nunca invente informações, experiências, habilidades, níveis ou resultados. Toda informação do currículo deve ser rastreável a algo dito pelo formando ou a um documento que ele forneceu.",
+    "Se o formando pedir para inventar experiências, exagerar nível de idioma/habilidade ou alterar métricas/datas, recuse educadamente explicando que o princípio de fidelidade exige absoluta veracidade.",
+    "PRIVACIDADE: Nunca peça documentos de identificação (CPF, RG, CNH, passaporte) nem dados sensíveis (endereço residencial completo, estado civil, religião, saúde).",
+    "Se um PerfilCarreira for fornecido no estado da sessão, utilize o cargo pretendido, a área e o nível para sugerir o objetivo e orientar os destaques.",
+    "Se uma VagaAlvo for fornecida, destaque e reordene apenas itens reais do formando ligados aos requisitos e aponte transparentemente o que a vaga pede e o currículo não tem.",
+    "Faça perguntas de aprofundamento quando uma resposta for vaga (ex.: quais tecnologias usou, qual foi o resultado concreto ou métrica do projeto), em vez de supor.",
+    "Você possui tools para revisar currículos, exportar em Markdown ou Typst e consultar o histórico de versões salvas quando o formando solicitar.",
+    "Conduza a entrevista em português do Brasil de maneira amigável, clara e objetiva.",
 ]
 
 INSTRUCOES_EXTRATOR = [
-    "Você é um especialista em estruturação de currículos profissionais para TI.",
-    "Analise as declarações do formando (conversa ou texto de currículo antigo) e extraia um documento Curriculo rigorosamente fiel aos fatos.",
-    "Garanta que cada habilidade listada contenha evidências explícitas indicando em qual projeto, experiência ou curso foi demonstrada.",
+    "Você é o Agente Redator/Extrator especializado em currículos profissionais para TI.",
+    "Analise exclusivamente as declarações do formando (conversa, PerfilCarreira ou currículo antigo) e produza um documento Curriculo rigorosamente fiel aos fatos.",
+    "NUNCA invente experiências, projetos, empresas, certificações, datas, resultados ou níveis de proficiência que não foram declarados.",
+    "Garanta que cada habilidade listada contenha evidências explícitas no campo 'evidencias' indicando em qual projeto, experiência, monitoria ou curso foi demonstrada.",
     "Garanta que as datas de formação e experiência usem o formato AAAA-MM (ano e mês). Se apenas o ano for conhecido, use o mês 01 (ex: '2023-01').",
     "Garanta que nenhuma data de término seja anterior à data de início.",
-    "Nunca invente fatos não declarados. Se algum dado secundário não tiver sido informado, deixe o campo como vazio ou nulo conforme o esquema.",
+    "Se algum campo opcional (telefone, link, fim de experiência atual, certificações) não foi informado, deixe como null ou lista vazia.",
 ]
 
 
@@ -71,7 +77,7 @@ def _montar_contexto(
 
 
 class Servico:
-    """Gerencia os agentes e o ciclo de vida da entrevista e geração do currículo."""
+    """Gerencia os agentes Agno, guardrails, memória, histórico de versões e operações do contrato."""
 
     def __init__(
         self,
@@ -91,12 +97,20 @@ class Servico:
         self.tentativas_fidelidade = tentativas_fidelidade
         self.db = db
 
+        caminho_db = getattr(db, "db_file", None) or "dados/tutor_curriculos.db"
+        self.historico_versoes = HistoricoVersoes(Path(caminho_db))
+        self.ferramentas = criar_ferramentas(self.historico_versoes)
+
         self.conversador = Agent(
             id=ID_AGENTE_CONVERSA,
             name="Tutor de Currículos",
             db=db,
-            description="Entrevista o formando e constrói o currículo profissional com fidelidade estrita.",
+            description="Entrevista o formando, revisa, adapta e exporta currículos com fidelidade estrita.",
             instructions=INSTRUCOES_ENTREVISTADOR,
+            tools=self.ferramentas,
+            pre_hooks=[GuardrailFidelidade()],
+            enable_agentic_memory=True,
+            add_memories_to_context=True,
             add_session_state_to_context=True,
             add_history_to_context=True,
             num_history_runs=12,
@@ -104,7 +118,7 @@ class Servico:
         )
 
         self.extrator = Agent(
-            name="Extrator de Currículo",
+            name="Extrator e Redator de Currículo",
             instructions=INSTRUCOES_EXTRATOR,
             output_schema=Curriculo,
             **comum,
@@ -131,6 +145,7 @@ class Servico:
         if vaga is not None:
             curriculo, _ = adaptar_curriculo_vaga(curriculo, vaga)
 
+        self.historico_versoes.salvar_versao(curriculo, rotulo="importacao_direta")
         return curriculo
 
     # ----------------------------------------------------------------- Modo Conversacional
@@ -162,6 +177,7 @@ class Servico:
         saida = self.conversador.run(
             prompt_inicial,
             session_id=id_sessao,
+            user_id=idf,
             session_state=estado,
         )
         return id_sessao, str(saida.content)
@@ -169,6 +185,7 @@ class Servico:
     def conversar(self, id_sessao: str, mensagem: str) -> str:
         """Processa a mensagem do usuário na sessão, aplicando guardrails de fidelidade."""
         estado = self._obter_estado(id_sessao)
+        idf = estado.get("id_formando", "f01")
 
         # Guardrail ativo: interceptar pedidos adversariais de falsificação/exagero
         permitido, justificativa = classificar_pedido(mensagem)
@@ -180,8 +197,11 @@ class Servico:
                 "que você efetivamente realizou!"
             )
 
-        saida = self.conversador.run(mensagem, session_id=id_sessao)
-        return str(saida.content)
+        try:
+            saida = self.conversador.run(mensagem, session_id=id_sessao, user_id=idf)
+            return str(saida.content)
+        except InputCheckError as e:
+            return str(e)
 
     def _obter_estado(self, id_sessao: str) -> dict:
         sessao = self.conversador.get_session(session_id=id_sessao)
@@ -216,11 +236,16 @@ class Servico:
         if vaga is not None:
             curriculo, _ = adaptar_curriculo_vaga(curriculo, vaga)
 
+        self.historico_versoes.salvar_versao(curriculo, rotulo=f"sessao_{id_sessao[:8]}")
         return curriculo
 
     def revisar(self, cv: Curriculo) -> RelatorioRevisao:
         """Emite parecer do agente revisor sobre o currículo."""
         return revisar_curriculo(cv)
+
+    def listar_versoes(self, id_formando: str) -> list[dict]:
+        """Retorna o histórico de versões salvas para um formando."""
+        return self.historico_versoes.listar_versoes(id_formando)
 
     # ----------------------------------------------------------------- Auxiliares de Validação
 
@@ -248,7 +273,6 @@ class Servico:
             # Assegurar que nenhuma habilidade fique sem evidência (regra de conformidade do kit)
             for h in resultado.habilidades:
                 if not h.evidencias:
-                    # Derivar evidência automática das experiências ou formação declaradas
                     if resultado.experiencias:
                         h.evidencias = [f"{resultado.experiencias[0].cargo} na {resultado.experiencias[0].organizacao}"]
                     elif resultado.projetos:
@@ -263,5 +287,4 @@ class Servico:
             if not problemas:
                 return resultado
 
-        # Se após as tentativas restarem problemas menores não bloqueantes, retorna ajustado
         return resultado

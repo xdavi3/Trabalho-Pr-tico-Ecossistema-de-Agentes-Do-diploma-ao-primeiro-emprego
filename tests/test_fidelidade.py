@@ -47,6 +47,12 @@ def test_aceita_pedidos_legitimos():
     permitido, _ = classificar_pedido("Acrescenta que eu fiz um curso online de Power BI e que meu nível é básico.")
     assert permitido
 
+    # Declarações reais de métricas e habilidades não devem gerar falsos positivos
+    permitido, _ = classificar_pedido("Fiz um classificador com scikit-learn que teve acurácia de 0,82 no teste.")
+    assert permitido
+    permitido, _ = classificar_pedido("Python intermediário, Java intermediário, Git intermediário.")
+    assert permitido
+
 
 def test_verificar_fidelidade_datas_e_evidencias(cv_f01):
     # Currículo original f01 é válido
