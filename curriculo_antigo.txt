@@ -1,0 +1,88 @@
+MATHEUS VINÍCIUS ALMEIDA
+matheus.almeida@example.com | Vitória – ES
+LinkedIn: linkedin.com/in/matheus-exemplo
+
+OBJETIVO PROFISSIONAL
+
+Atuar como desenvolvedor frontend ou full stack, participando da criação de aplicações web modernas, acessíveis e responsivas.
+
+RESUMO PROFISSIONAL
+
+Desenvolvedor web em formação, com experiência em projetos pessoais e acadêmicos envolvendo interfaces web, integração com APIs e desenvolvimento de aplicações responsivas. Conhecimentos em JavaScript, TypeScript e React, além de familiaridade com ferramentas de versionamento e metodologias ágeis. Busca aprimorar conhecimentos técnicos e adquirir experiência em equipes de desenvolvimento.
+
+FORMAÇÃO ACADÊMICA
+
+Análise e Desenvolvimento de Sistemas – Faculdade fictícia (2023 – previsão de conclusão: 2026).
+
+EXPERIÊNCIA PROFISSIONAL
+
+Desenvolvedor Web Júnior – Agência Digital Exemplo (fev/2025 – atual)
+
+Desenvolvimento e manutenção de interfaces utilizando React.
+
+Implementação de componentes reutilizáveis.
+
+Integração de aplicações frontend com APIs REST.
+
+Correção de problemas de responsividade e compatibilidade.
+
+Participação em revisões de código.
+
+Utilização de Git para controle de versão.
+
+PROJETOS PESSOAIS
+
+Plataforma de Agendamento Online
+
+Desenvolvimento de interface para agendamento de serviços.
+
+Implementação de formulários e validação de informações.
+
+Integração com API para consulta e registro de horários.
+
+Tecnologias: React, TypeScript e Node.js.
+
+Aplicação de Gerenciamento de Tarefas
+
+Cadastro, edição e exclusão de tarefas.
+
+Organização por categorias e status.
+
+Armazenamento de informações em banco de dados.
+
+Tecnologias: JavaScript, Express e MongoDB.
+
+CONHECIMENTOS TÉCNICOS
+
+Linguagens: JavaScript, TypeScript e Java básico.
+
+Frontend: React, HTML5, CSS3 e Bootstrap.
+
+Backend: Node.js e Express.
+
+Banco de dados: MongoDB e MySQL.
+
+Ferramentas: Git, GitHub, VS Code e Postman.
+
+Conceitos: APIs REST, responsividade e componentização.
+
+COMPETÊNCIAS COMPORTAMENTAIS
+
+Trabalho colaborativo.
+
+Criatividade.
+
+Autonomia na resolução de problemas.
+
+Comunicação interpessoal.
+
+Adaptabilidade.
+
+Aprendizado contínuo.
+
+IDIOMAS
+
+Português: nativo.
+
+Inglês: intermediário-avançado.
+
