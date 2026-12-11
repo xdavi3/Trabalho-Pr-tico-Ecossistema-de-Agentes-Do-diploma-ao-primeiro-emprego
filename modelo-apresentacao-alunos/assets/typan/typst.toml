@@ -1,0 +1,27 @@
+[package]
+name = "typan"
+version = "0.4.3"
+entrypoint = "lib.typ"
+authors = ["Sérgio Nery Simões"]
+license = "MIT"
+description = "Modular presentation template: independent layouts, 21 palettes in three collections with dark and light modes, and font sets, with cards, metrics and flow components."
+keywords = ["presentation", "slides", "academic", "modular", "oklch"]
+categories = ["presentation"]
+compiler = "0.15.1"
+exclude = [
+  "examples/output",
+  "fonts",
+  "scripts",
+  "tests",
+  "docs",
+  "manual.typ",
+  "cheatsheet.typ",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "*.pdf",
+]
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"

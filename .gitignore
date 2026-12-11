@@ -25,3 +25,8 @@ dados/
 *.sqlite3
 .agent_os/
 .venv/
+
+# Material local (não versionar)
+kit-ecossistema-alunos-v1.0/
+entrega_m2/
+modelo-apresentacao-alunos/exemplo/
