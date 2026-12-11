@@ -24,3 +24,4 @@ dados/
 *.db
 *.sqlite3
 .agent_os/
+.venv/

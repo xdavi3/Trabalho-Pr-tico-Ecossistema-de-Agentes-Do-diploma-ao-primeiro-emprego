@@ -19,7 +19,7 @@ dependencies = [
 groq = ["groq"]
 google = ["google-genai"]
 ollama = ["ollama"]
-testes = ["pytest", "httpx"]
+testes = ["pytest", "httpx", "typst"]
 
 [project.scripts]
 tutor-curriculos = "tutor_curriculos.cli:main"
